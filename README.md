@@ -13,7 +13,9 @@ Mesa School case study with a mock API and mock data. Not affiliated with Bajaj 
 | `prompt.md` | System prompt, in 12 sections |
 | `welcome.txt` | First line the agent speaks |
 | `tools/` | The three custom functions. The class key is replaced with `<CLASS_KEY>` |
+| `hangup-prompt.txt` | Rule that ends the call after the L2 transfer line or the goodbye |
 | `test-log.csv` | Eval set and results |
+| `one-page-note.md` | Latency, cost, business case and limits |
 
 ## Architecture
 ```mermaid
@@ -23,13 +25,13 @@ flowchart LR
   A --> V[verify_loan]
   A --> P[record_promise_to_pay]
   A --> K[send_payment_link]
-  L -->|dispute, hardship, asks for a person| H[Transfer Call]
+  L -->|dispute, hardship, asks for a person| H[Says it is transferring to L2, then call ends]
 ```
 
 ## Setup
 1. Create a Bolna agent. Paste `welcome.txt` and `prompt.md`.
 2. Under Tools, add each file in `tools/` as a custom function and put your key in `api_token`.
-3. Add Transfer Call with a phone number. Bolna will not save it without one.
+3. On the Agent tab, turn on "Hangup using a prompt" and paste `hangup-prompt.txt`. It ends the call after the L2 transfer line or the goodbye. No live person is connected in this demo.
 4. Save, then run the cases in `test-log.csv`.
 
 ## How AI was used
