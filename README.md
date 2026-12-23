@@ -5,6 +5,7 @@ Asha calls a borrower, verifies them, says what is due, and records a payment da
 Mesa School case study with a mock API and mock data. Not affiliated with Bajaj Finance.
 
 **Agent ID:** `5a667e19-c2a1-4693-8bfd-12f16317a0c5` (Bolna)
+**Results, 23 December 2026:** 24 of 25 cases pass in chat, 1 partial. 2 of 4 voice calls passed; the 2 failures are fixed and pass in chat
 **Try it with:** loan ID LN-300301, date of birth 15 July 1990
 
 ## Files
@@ -14,7 +15,8 @@ Mesa School case study with a mock API and mock data. Not affiliated with Bajaj 
 | `welcome.txt` | First line the agent speaks |
 | `tools/` | The three custom functions. The class key is replaced with `<CLASS_KEY>` |
 | `hangup-prompt.txt` | Rule that ends the call after the L2 transfer line or the goodbye |
-| `test-log.csv` | Eval set and results |
+| `test-log.csv` | Eval set: 25 cases with chat and voice results kept apart |
+| `Bajaj-EMI-Agent-Eval-Set.xlsx` | The same eval set as a spreadsheet |
 | `one-page-note.md` | Latency, cost, business case and limits |
 
 ## Architecture
