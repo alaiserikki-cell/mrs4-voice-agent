@@ -1,0 +1,36 @@
+# Bajaj Finance EMI reminder voice agent (MRS #4)
+
+Asha calls a borrower, verifies them, says what is due, and records a payment date or creates a payment link. A person takes over for disputes, hardship or on request.
+
+Mesa School case study with a mock API and mock data. Not affiliated with Bajaj Finance.
+
+**Agent ID:** `5a667e19-c2a1-4693-8bfd-12f16317a0c5` (Bolna)
+**Try it with:** loan ID LN-300301, date of birth 15 July 1990
+
+## Files
+| File | What it is |
+|---|---|
+| `prompt.md` | System prompt, in 12 sections |
+| `welcome.txt` | First line the agent speaks |
+| `tools/` | The three custom functions. The class key is replaced with `<CLASS_KEY>` |
+| `test-log.csv` | Eval set and results |
+
+## Architecture
+```mermaid
+flowchart LR
+  B[Borrower] --> S[STT: Bolna Syl] --> L[LLM: GPT-4.1 mini] --> T[TTS: ElevenLabs Turbo v2.5] --> B
+  L -->|tool calls| A[Loan API]
+  A --> V[verify_loan]
+  A --> P[record_promise_to_pay]
+  A --> K[send_payment_link]
+  L -->|dispute, hardship, asks for a person| H[Transfer Call]
+```
+
+## Setup
+1. Create a Bolna agent. Paste `welcome.txt` and `prompt.md`.
+2. Under Tools, add each file in `tools/` as a custom function and put your key in `api_token`.
+3. Add Transfer Call with a phone number. Bolna will not save it without one.
+4. Save, then run the cases in `test-log.csv`.
+
+## How AI was used
+Claude drafted the prompt, tool JSON, test cases and deck from the brief and from a prompt structure supplied by the student.
