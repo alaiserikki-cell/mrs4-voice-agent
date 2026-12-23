@@ -16,7 +16,6 @@ small{color:#4b5f73}
 <body>
 <main>
 <h1>Call Asha, the EMI reminder agent</h1>
-<p id="status"><strong>The call button is being switched on. Please check back in a few minutes.</strong></p>
 <p>Press the call button at the bottom of the page and allow the microphone. Asha speaks English and Hindi. Give the loan ID as six digits.</p>
 <table>
 <tr><th>Borrower</th><th>Loan ID</th><th>Date of birth</th><th>Try saying</th></tr>
@@ -26,6 +25,8 @@ small{color:#4b5f73}
 </table>
 <p><small>Student case study for Mesa School, MRS #4. Mock borrowers and a mock loan API. Not affiliated with Bajaj Finance. Do not share real personal details. When Asha hands a call to L2, the call ends; no person is connected.</small></p>
 </main>
-<!-- Call button: added with the Bolna public widget key -->
+<!-- This pk_ key is Bolna's public widget key: made for page HTML, it can only start web calls from this site. -->
+<bolna-widget agent-id="5a667e19-c2a1-4693-8bfd-12f16317a0c5" public-key="pk_fc4e63d201f718cb005523ea9f7be1d5" variant="pill"></bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
